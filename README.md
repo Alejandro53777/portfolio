@@ -1,52 +1,42 @@
 <div align="center">
 
-<!-- ANIMATED TERMINAL HEADER -->
-<a href="https://github.com/Alejandro53777">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&duration=2800&pause=1200&color=00D9FF&center=true&vCenter=true&multiline=true&width=700&height=100&lines=👋+Hi%2C+I'm+Alejandro;Full+Stack+Developer+%7C+Problem+Solver" alt="Typing SVG" />
-</a>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0891b2,100:06b6d4&height=200&section=header&text=Alejandro&fontSize=80&fontColor=ffffff&fontAlignY=38&desc=Full%20Stack%20Developer&descAlignY=58&descSize=22&animation=fadeIn" />
 
-<br/>
+</div>
 
-<!-- ANIMATED CODE TERMINAL -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&duration=2000&pause=800&color=39D353&background=0D1117&center=true&vCenter=true&width=580&height=280&lines=%24+whoami;→+Alejandro+|+Full+Stack+Developer;%24+cat+skills.txt;→+JavaScript+%7C+TypeScript+%7C+Python;→+React+%7C+Node.js+%7C+Express;→+MongoDB+%7C+PostgreSQL+%7C+MySQL;%24+echo+%22Status%22;→+Open+to+opportunities+🚀;%24+_">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&duration=2000&pause=800&color=39D353&background=0D1117&center=true&vCenter=true&width=580&height=280&lines=%24+whoami;→+Alejandro+%7C+Full+Stack+Developer;%24+cat+skills.txt;→+JavaScript+%7C+TypeScript+%7C+Python;→+React+%7C+Node.js+%7C+Express;→+MongoDB+%7C+PostgreSQL+%7C+MySQL;%24+echo+%22Status%22;→+Open+to+opportunities+🚀;%24+_" alt="Terminal Animation" />
-</picture>
+<div align="center">
 
-<br/><br/>
-
-<!-- SOCIAL BADGES -->
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/tu-perfil)
 [![Portfolio](https://img.shields.io/badge/Portfolio-FF5733?style=for-the-badge&logo=firefox&logoColor=white)](https://tu-portfolio.com)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tu@email.com)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Alejandro53777)
 
-<img src="https://komarev.com/ghpvc/?username=Alejandro53777&style=for-the-badge&color=0891b2&labelColor=1c1917" alt="Profile views"/>
+![Profile Views](https://komarev.com/ghpvc/?username=Alejandro53777&style=for-the-badge&color=0891b2&labelColor=0D1117)
 
 </div>
 
 ---
 
-## 🧠 About Me
+## 🧑‍💻 About Me
 
 ```typescript
 const alejandro = {
   role:       "Full Stack Developer",
   location:   "España 🇪🇸",
-  languages:  ["JavaScript", "TypeScript", "Python"],
-  frameworks: ["React", "Node.js", "Express", "Next.js"],
+  code:       ["JavaScript", "TypeScript", "Python"],
+  frontend:   ["React", "Next.js", "TailwindCSS"],
+  backend:    ["Node.js", "Express"],
   databases:  ["MongoDB", "PostgreSQL", "MySQL"],
   tools:      ["Git", "Docker", "Linux", "VS Code"],
-  passion:    "Building products that make a difference",
-  status:     "Open to work 🚀"
+  passion:    "Building things that matter 🚀",
+  fun_fact:   "I debug better with coffee ☕"
 };
 ```
 
 - 🔭 Trabajando en proyectos **Full Stack** modernos
 - 🌱 Aprendiendo constantemente nuevas tecnologías
-- 💡 Apasionado por el **clean code** y la **arquitectura de software**
-- 🎯 Buscando nuevas **oportunidades laborales**
-- ⚡ Fun fact: Resuelvo bugs más rápido con café ☕
+- 💡 Apasionado por el **clean code** y buenas arquitecturas
+- 🎯 Abierto a nuevas **oportunidades laborales**
 
 ---
 
@@ -54,28 +44,28 @@ const alejandro = {
 
 <div align="center">
 
-### 🎨 Frontend
+**Frontend**
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-### ⚙️ Backend
+**Backend & Databases**
+
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-### 🗄️ Databases
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
-### 🔧 Tools & Platforms
+**Tools & DevOps**
+
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
@@ -88,12 +78,16 @@ const alejandro = {
 ## 📊 GitHub Stats
 
 <div align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Alejandro53777&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=00D9FF&icon_color=00D9FF&text_color=ffffff&ring_color=00D9FF" />
-  <img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=Alejandro53777&theme=github-dark-blue&hide_border=true&background=0D1117&stroke=00D9FF&ring=00D9FF&fire=FF6B35&currStreakLabel=00D9FF" />
+
+<img height="180em" src="https://github-readme-stats.vercel.app/api?username=Alejandro53777&show_icons=true&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=06b6d4&icon_color=06b6d4&text_color=ffffff" />
+<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Alejandro53777&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=06b6d4&text_color=ffffff&langs_count=8" />
+
 </div>
 
 <div align="center">
-  <img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Alejandro53777&layout=compact&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=00D9FF&text_color=ffffff&langs_count=8" />
+
+[![GitHub Streak](https://streak-stats.demolab.com?user=Alejandro53777&theme=dark&hide_border=true&background=0D1117&stroke=06b6d4&ring=06b6d4&fire=f97316&currStreakLabel=06b6d4)](https://git.io/streak-stats)
+
 </div>
 
 ---
@@ -101,7 +95,19 @@ const alejandro = {
 ## 🏆 GitHub Trophies
 
 <div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Alejandro53777&theme=darkhub&no-frame=true&no-bg=true&row=1&column=7" />
+
+![Trophies](https://github-profile-trophy.vercel.app/?username=Alejandro53777&theme=darkhub&no-frame=true&no-bg=true&row=1&column=7&margin-w=4)
+
+</div>
+
+---
+
+## 📈 Activity Graph
+
+<div align="center">
+
+[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Alejandro53777&theme=github-compact&bg_color=0D1117&color=06b6d4&line=06b6d4&point=ffffff&area=true&hide_border=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
+
 </div>
 
 ---
@@ -110,52 +116,27 @@ const alejandro = {
 
 <div align="center">
 
-<a href="https://github.com/Alejandro53777/NOMBRE-DEL-REPO-1">
-  <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=Alejandro53777&repo=NOMBRE-DEL-REPO-1&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=00D9FF&text_color=ffffff&icon_color=00D9FF" />
-</a>
-<a href="https://github.com/Alejandro53777/NOMBRE-DEL-REPO-2">
-  <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=Alejandro53777&repo=NOMBRE-DEL-REPO-2&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=00D9FF&text_color=ffffff&icon_color=00D9FF" />
-</a>
+> **📌 Actualiza los nombres de los repos con los tuyos:**
+
+[![Repo 1](https://github-readme-stats.vercel.app/api/pin/?username=Alejandro53777&repo=portfolio&theme=github_dark&hide_border=true&bg_color=0D1117&title_color=06b6d4&text_color=ffffff&icon_color=06b6d4)](https://github.com/Alejandro53777/portfolio)
 
 </div>
+
+---
+
+<div align="center">
+
+### 💬 Let's Connect!
+
+**Siempre abierto a colaboraciones y nuevas oportunidades.**
+
+[![LinkedIn](https://img.shields.io/badge/Conecta_conmigo-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/tu-perfil)
+[![Email](https://img.shields.io/badge/Escríbeme-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tu@email.com)
 
 <br/>
 
-> 💡 *Sustituye `NOMBRE-DEL-REPO-1` y `NOMBRE-DEL-REPO-2` con tus repositorios reales*
+*⭐ Si algún repo te resultó útil, dale una estrella — significa mucho!*
 
----
-
-## 📈 Contribution Graph
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Alejandro53777&theme=github-compact&bg_color=0D1117&color=00D9FF&line=00D9FF&point=ffffff&area=true&hide_border=true" />
-</div>
-
----
-
-## 💡 Dev Quote of the Day
-
-<div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" />
-</div>
-
----
-
-<div align="center">
-
-### 💬 ¿Quieres trabajar juntos?
-
-**Siempre abierto a colaboraciones, proyectos freelance y oportunidades laborales.**
-
-[![LinkedIn](https://img.shields.io/badge/Conecta_en_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/tu-perfil)
-[![Email](https://img.shields.io/badge/Mándame_un_Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tu@email.com)
-
-<br/>
-
-*⭐ Si algún repo te resultó útil, ¡dale una estrella! Significa mucho 🙏*
-
----
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer&animation=twinkling" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:0891b2,100:0D1117&height=120&section=footer&animation=fadeIn" />
 
 </div>
