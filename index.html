@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alejandro Villar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #0A1628;
+    --bg2:      #0D1F3C;
+    --cyan:     #00D4FF;
+    --pink:     #FF6B9D;
+    --green:    #00FF9F;
+    --white:    #F0F6FF;
+    --muted:    #8899BB;
+    --glass:    rgba(255,255,255,0.04);
+    --border:   rgba(0,212,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS PARTICLES ── */
+  #canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(10,22,40,0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--cyan);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 120px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 100%;
+    padding: 0 10vw;
+    padding-top: 100px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    color: var(--cyan);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+  .hero-eyebrow span { width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  .hero-name-line { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+  .hero-accent { color: var(--cyan); }
+  .hero-sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 1rem;
+    margin-bottom: 48px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--cyan);
+    color: var(--bg);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 24px rgba(0,212,255,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,212,255,0.4); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: .95rem;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); background: rgba(0,212,255,0.05); }
+
+  /* ── TERMINAL ── */
+  .terminal {
+    margin-top: 64px;
+    background: rgba(13,31,60,0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 560px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width:11px;height:11px;border-radius:50%; }
+  .dot-r{background:#FF5F57;} .dot-y{background:#FFBD2E;} .dot-g{background:#28CA42;}
+  .term-title { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: .75rem; margin-left: auto; }
+  .term-body { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: .82rem; line-height: 1.9; }
+  .t-green { color: var(--green); }
+  .t-cyan  { color: var(--cyan); }
+  .t-pink  { color: var(--pink); }
+  .t-muted { color: var(--muted); }
+  .cursor { display:inline-block;width:8px;height:1em;background:var(--cyan);vertical-align:middle;animation:blink .8s step-start infinite; }
+  @keyframes blink { 50%{opacity:0} }
+
+  /* ── ECG DIVIDER ── */
+  .ecg-divider {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 60px;
+    overflow: hidden;
+    margin: 0;
+  }
+  .ecg-divider svg { width: 200%; animation: ecg-scroll 4s linear infinite; }
+  @keyframes ecg-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTION HEADER ── */
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    color: var(--cyan);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: transparent; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: .97rem;
+  }
+  .about-text p strong { color: var(--white); }
+  .stat-row {
+    display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+  .about-right { display: flex; flex-direction: column; gap: 16px; }
+  .skill-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    backdrop-filter: blur(8px);
+    transition: border-color .25s, background .25s;
+  }
+  .skill-card:hover { border-color: rgba(0,212,255,0.35); background: rgba(0,212,255,0.04); }
+  .skill-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .skill-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: .9rem;
+  }
+  .skill-lvl { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--cyan); }
+  .skill-bar-bg {
+    height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 1s cubic-bezier(.4,0,.2,1);
+  }
+  .skill-bar-fill.animated { transform: scaleX(1); }
+
+  /* ── PROJECTS ── */
+  #projects { background: linear-gradient(180deg, transparent, rgba(0,212,255,0.02) 50%, transparent); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(8px);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(0,212,255,0.06), transparent 60%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(0,212,255,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .project-card.featured { border-color: rgba(0,255,159,0.25); grid-column: span 2; }
+  .project-card.featured::before { background: radial-gradient(circle at top left, rgba(0,255,159,0.06), transparent 60%); }
+  .project-card.featured:hover { border-color: rgba(0,255,159,0.4); }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  .project-icon.cyan { background: rgba(0,212,255,0.12); }
+  .project-icon.green { background: rgba(0,255,159,0.12); }
+  .project-icon.pink { background: rgba(255,107,157,0.12); }
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .project-desc { color: var(--muted); font-size: .9rem; line-height: 1.65; margin-bottom: 24px; }
+  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+  }
+  .tag.cyan  { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.2); color:var(--cyan); }
+  .tag.green { background: rgba(0,255,159,0.08); border-color: rgba(0,255,159,0.2); color:var(--green); }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--cyan); font-size: .85rem; font-weight: 500;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: gap .2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* ── VISION ── */
+  #vision {
+    text-align: center;
+    padding: 100px 48px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .vision-quote {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .vision-quote em { color: var(--cyan); font-style: normal; }
+  .vision-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+    text-align: left;
+  }
+  .vision-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .vision-card .icon { font-size: 1.6rem; margin-bottom: 12px; }
+  .vision-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .95rem; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .vision-card p { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; }
+  .contact-box {
+    display: inline-block;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 56px 64px;
+    backdrop-filter: blur(16px);
+    max-width: 600px;
+    width: 100%;
+  }
+  .contact-box h2 { margin-bottom: 12px; }
+  .contact-box p { color: var(--muted); margin-bottom: 36px; line-height: 1.6; }
+  .social-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: .875rem;
+    font-weight: 500;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .social-btn:hover { background: rgba(0,212,255,0.08); border-color: var(--cyan); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .8rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .vision-cards { grid-template-columns: 1fr; }
+    .contact-box { padding: 36px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AV</div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#vision">Visión</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">
+    <span></span> Disponible para colaborar
+  </div>
+  <h1>
+    <div class="hero-name-line">
+      <span>Alejandro</span>
+      <span class="hero-accent">Villar</span>
+    </div>
+  </h1>
+  <div class="hero-sub">Enfermería × Código</div>
+  <p class="hero-desc">
+    Estudiante de Enfermería en UNIE Universidad y programador autodidacta.
+    Construyo donde la sanidad y la tecnología se encuentran — porque el futuro de la salud lo escribirán quienes hablen los dos idiomas.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#projects">Ver proyectos →</a>
+    <a class="btn-ghost" href="https://github.com/Alejandro53777" target="_blank">GitHub ↗</a>
+  </div>
+
+  <div class="terminal reveal">
+    <div class="term-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="term-title">alejandro@unie ~ %</span>
+    </div>
+    <div class="term-body" id="terminal-body"></div>
+  </div>
+</section>
+
+<!-- ECG DIVIDER -->
+<div class="ecg-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline
+      points="0,30 80,30 100,30 115,5 125,55 135,5 145,55 155,30 200,30 260,30 280,30 295,5 305,55 315,5 325,55 335,30 380,30 440,30 460,30 475,5 485,55 495,5 505,55 515,30 560,30 620,30 640,30 655,5 665,55 675,5 685,55 695,30 740,30 800,30 820,30 835,5 845,55 855,5 865,55 875,30 920,30 980,30 1000,30 1015,5 1025,55 1035,5 1045,55 1055,30 1100,30 1200,30"
+      stroke="url(#ecgGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    />
+    <defs>
+      <linearGradient id="ecgGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#00D4FF" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#00D4FF"/>
+        <stop offset="70%" stop-color="#00FF9F"/>
+        <stop offset="100%" stop-color="#00FF9F" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow reveal">// sobre mí</p>
+  <h2 class="reveal">Dos mundos,<br>una misión</h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Soy <strong>Alejandro Villar</strong>, estudiante de Enfermería en <strong>UNIE Universidad</strong>.
+        Pero fuera del aula clínica tengo otro laboratorio: el código.
+      </p>
+      <p>
+        Empecé a programar por curiosidad y ya no puedo parar. Me fascina pensar en aplicaciones que
+        <strong>mejoren la calidad de vida de pacientes y profesionales sanitarios</strong> — desde recordatorios
+        automáticos hasta apps que acercan la tecnología a quienes más lo necesitan.
+      </p>
+      <p>
+        Creo que los mejores productos de <strong>HealthTech</strong> los construirán personas que entiendan
+        tanto el dolor del paciente como la lógica de un algoritmo.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num" data-count="5">0</div>
+          <div class="stat-label">Proyectos en GitHub</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2025</div>
+          <div class="stat-label">Inicio del journey</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosidad</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right reveal">
+      <div class="skill-card">
+        <div class="skill-header">
+          <span class="skill-name">Kotlin / Android</span>
+          <span class="skill-lvl">Aprendiendo</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="--w:.55"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <span class="skill-name">HTML & CSS</span>
+          <span class="skill-lvl">Intermedio</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="--w:.65"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <span class="skill-name">JavaScript</span>
+          <span class="skill-lvl">Iniciando</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="--w:.40"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <span class="skill-name">Python</span>
+          <span class="skill-lvl">Iniciando</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="--w:.35"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <span class="skill-name">Git & GitHub</span>
+          <span class="skill-lvl">Intermedio</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="--w:.60"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <span class="skill-name">Enfermería Clínica 🩺</span>
+          <span class="skill-lvl">En formación</span>
+        </div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="--w:.70; background: linear-gradient(90deg, #FF6B9D, #ff9fca)"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECG DIVIDER -->
+<div class="ecg-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline
+      points="0,30 80,30 100,30 115,5 125,55 135,5 145,55 155,30 200,30 260,30 280,30 295,5 305,55 315,5 325,55 335,30 380,30 440,30 460,30 475,5 485,55 495,5 505,55 515,30 560,30 620,30 640,30 655,5 665,55 675,5 685,55 695,30 740,30 800,30 820,30 835,5 845,55 855,5 865,55 875,30 920,30 980,30 1000,30 1015,5 1025,55 1035,5 1045,55 1055,30 1100,30 1200,30"
+      stroke="url(#ecgGrad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    />
+    <defs>
+      <linearGradient id="ecgGrad2" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF6B9D" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#FF6B9D"/>
+        <stop offset="70%" stop-color="#00D4FF"/>
+        <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow reveal">// proyectos</p>
+  <h2 class="reveal">Lo que he construido</h2>
+  <p class="section-sub reveal">Cada proyecto nace de una curiosidad real. Algunos son experimentos, uno ya ayuda a personas de verdad.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card featured reveal">
+      <div class="project-icon green">📱</div>
+      <div class="project-title">ConectaFacil</div>
+      <p class="project-desc">
+        App Android para que personas mayores dominen su teléfono con confianza.
+        Tutoriales paso a paso para WhatsApp, llamadas, ubicación y mensajes de voz.
+        Sistema de recordatorios SMS automáticos con AlarmManager.
+        Diseñada con accesibilidad como principio central — porque la tecnología debe llegar a todos.
+      </p>
+      <div class="project-tags">
+        <span class="tag green">Kotlin</span>
+        <span class="tag green">Jetpack Compose</span>
+        <span class="tag">Android</span>
+        <span class="tag">AlarmManager</span>
+        <span class="tag">SMS API</span>
+        <span class="tag green">HealthTech</span>
+      </div>
+      <a class="project-link" href="https://github.com/Alejandro53777/ConectaFacil" target="_blank">Ver en GitHub →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon cyan">🎨</div>
+      <div class="project-title">Generative Art</div>
+      <p class="project-desc">Arte generativo con algoritmos y Canvas API. Donde el código se convierte en belleza — fractales, sistemas de partículas, flow fields.</p>
+      <div class="project-tags">
+        <span class="tag cyan">JavaScript</span>
+        <span class="tag">Canvas API</span>
+        <span class="tag">p5.js</span>
+      </div>
+      <a class="project-link" href="https://github.com/Alejandro53777/generative-art" target="_blank">Ver proyecto →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon pink">🧪</div>
+      <div class="project-title">Code Experiments</div>
+      <p class="project-desc">Laboratorio de ideas, prototipos y experimentos. Sin presión de producción — solo curiosidad en estado puro.</p>
+      <div class="project-tags">
+        <span class="tag">Multi-lang</span>
+        <span class="tag">Scripts</span>
+        <span class="tag">Prototipos</span>
+      </div>
+      <a class="project-link" href="https://github.com/Alejandro53777/code-experiments" target="_blank">Ver laboratorio →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon cyan">🗺️</div>
+      <div class="project-title">Dev Roadmap</div>
+      <p class="project-desc">Mi hoja de ruta pública como desarrollador. Lo que aprendo, lo que domino, lo que viene — honesta y siempre en progreso.</p>
+      <div class="project-tags">
+        <span class="tag">Documentación</span>
+        <span class="tag">Open Learning</span>
+      </div>
+      <a class="project-link" href="https://github.com/Alejandro53777/dev-roadmap" target="_blank">Ver roadmap →</a>
+    </div>
+
+    <div class="project-card reveal" style="border-style: dashed; opacity:.7;">
+      <div class="project-icon green">🩺</div>
+      <div class="project-title">HealthTech App <span style="font-size:.7rem; color:var(--green); font-family:'JetBrains Mono',monospace;"> próximo</span></div>
+      <p class="project-desc">Herramienta digital para profesionales de enfermería. En fase de investigación y diseño. El problema a resolver: la carga cognitiva en turno de noche.</p>
+      <div class="project-tags">
+        <span class="tag">Concepto</span>
+        <span class="tag green">En desarrollo</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <p class="section-eyebrow reveal">// visión</p>
+  <div class="vision-quote reveal">
+    "Quiero vivir en un mundo donde la tecnología sanitaria <em>escuche primero</em> y construya después."
+  </div>
+  <p class="reveal" style="color:var(--muted); line-height:1.7; max-width:520px; margin:0 auto;">
+    No me interesa hacer apps genéricas. Me interesa resolver problemas reales que conozco de primera mano — porque los veo cada día en las prácticas.
+  </p>
+
+  <div class="vision-cards">
+    <div class="vision-card reveal">
+      <div class="icon">📱</div>
+      <h3>Accesibilidad digital</h3>
+      <p>Que nadie quede excluido de la tecnología por edad o falta de experiencia. ConectaFacil es solo el comienzo.</p>
+    </div>
+    <div class="vision-card reveal">
+      <div class="icon">🤖</div>
+      <h3>IA en la clínica</h3>
+      <p>Herramientas que ayuden al enfermero a tomar mejores decisiones, no que lo reemplacen. La IA como copiloto, no conductor.</p>
+    </div>
+    <div class="vision-card reveal">
+      <div class="icon">🌍</div>
+      <h3>Impacto real</h3>
+      <p>Tecnología sanitaria que llegue a quien más la necesita. No apps de lujo — soluciones que funcionen en el mundo real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ECG DIVIDER -->
+<div class="ecg-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline
+      points="0,30 80,30 100,30 115,5 125,55 135,5 145,55 155,30 200,30 260,30 280,30 295,5 305,55 315,5 325,55 335,30 380,30 440,30 460,30 475,5 485,55 495,5 505,55 515,30 560,30 620,30 640,30 655,5 665,55 675,5 685,55 695,30 740,30 800,30 820,30 835,5 845,55 855,5 865,55 875,30 920,30 980,30 1000,30 1015,5 1025,55 1035,5 1045,55 1055,30 1100,30 1200,30"
+      stroke="url(#ecgGrad3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    />
+    <defs>
+      <linearGradient id="ecgGrad3" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#00FF9F" stop-opacity="0"/>
+        <stop offset="30%" stop-color="#00FF9F"/>
+        <stop offset="70%" stop-color="#FF6B9D"/>
+        <stop offset="100%" stop-color="#FF6B9D" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <p class="section-eyebrow" style="text-align:center; margin-bottom:20px;">// contacto</p>
+    <h2>Hablemos</h2>
+    <p>¿Tienes un proyecto de salud digital? ¿Quieres colaborar o simplemente hablar de tecnología sanitaria? Estoy aquí.</p>
+    <div class="social-links">
+      <a class="social-btn" href="https://github.com/Alejandro53777" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a class="social-btn" href="mailto:alejandro@ejemplo.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+      <a class="social-btn" href="https://www.linkedin.com/" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="t-muted">© 2025 Alejandro Villar · </span>
+  <span class="t-cyan">Enfermería × Código</span>
+  <span class="t-muted"> · Hecho con 🩺 y ☕</span>
+</footer>
+
+<script>
+/* ── PARTICLES ── */
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const SYMBOLS = ['</', '{}', '=>', '🩺', '++', '||', '&&', '01', 'fn', '[]'];
+function mkParticle() {
+  return {
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - .5) * .4,
+    vy: (Math.random() - .5) * .4,
+    text: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+    alpha: Math.random() * .4 + .1,
+    size: Math.random() * 10 + 9
+  };
+}
+for (let i = 0; i < 40; i++) particles.push(mkParticle());
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = `${12}px JetBrains Mono, monospace`;
+  particles.forEach(p => {
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = Math.random() > .7 ? '#00FF9F' : '#00D4FF';
+    ctx.font = `${p.size}px JetBrains Mono, monospace`;
+    ctx.fillText(p.text, p.x, p.y);
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < -40) p.x = W + 20;
+    if (p.x > W + 40) p.x = -20;
+    if (p.y < -20) p.y = H + 20;
+    if (p.y > H + 20) p.y = -20;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ── TERMINAL TYPEWRITER ── */
+const lines = [
+  { text: '$ whoami', color: 't-green', delay: 400 },
+  { text: '→ alejandro.villar · enfermería & código', color: 't-cyan', delay: 800 },
+  { text: '$ cat misión.txt', color: 't-green', delay: 1400 },
+  { text: '→ "Construir tecnología que cuide a las personas"', color: 't-white', delay: 1900 },
+  { text: '$ ls proyectos/', color: 't-green', delay: 2700 },
+  { text: '  ConectaFacil/   generative-art/   dotfiles/', color: 't-muted', delay: 3100 },
+  { text: '$ git status', color: 't-green', delay: 3800 },
+  { text: '→ On branch: main  |  commits: ∞  |  passion: true', color: 't-pink', delay: 4200 },
+];
+
+const termBody = document.getElementById('terminal-body');
+let lineIdx = 0;
+
+function typeLine(line) {
+  const span = document.createElement('div');
+  span.className = line.color === 't-white' ? '' : line.color;
+  termBody.appendChild(span);
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  span.appendChild(cursor);
+  const iv = setInterval(() => {
+    if (i < line.text.length) {
+      span.insertBefore(document.createTextNode(line.text[i++]), cursor);
+    } else {
+      clearInterval(iv);
+      cursor.remove();
+      span.appendChild(document.createTextNode(''));
+      lineIdx++;
+      if (lineIdx < lines.length) {
+        setTimeout(() => typeLine(lines[lineIdx]), lines[lineIdx].delay - lines[lineIdx-1].delay);
+      } else {
+        const cur = document.createElement('span');
+        cur.className = 'cursor';
+        termBody.appendChild(cur);
+      }
+    }
+  }, 28);
+}
+
+setTimeout(() => {
+  termBody.innerHTML = '';
+  typeLine(lines[0]);
+}, lines[0].delay);
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => bar.classList.add('animated'));
+      }, i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+/* ── COUNT UP ANIMATION ── */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = +el.dataset.count;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      let n = 0;
+      const step = Math.ceil(target / 30);
+      const iv = setInterval(() => {
+        n = Math.min(n + step, target);
+        el.textContent = n;
+        if (n >= target) clearInterval(iv);
+      }, 40);
+      obs.unobserve(el);
+    }
+  });
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
