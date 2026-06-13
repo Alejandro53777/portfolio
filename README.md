@@ -1,7 +1,9 @@
+<bash
+
+cat > /home/claude/README.md << 'README'
 <div align="center">
 
-<!-- HEADER ANIMADO -->
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0a0a0f,50:0c1a2e,100:1a4a6b&height=300&section=header&text=Alejandro&fontSize=90&fontColor=58e5ff&fontAlignY=42&desc=Nursing%20Student%20✦%20Self-taught%20Dev%20✦%20HealthTech%20Dreamer&descSize=16&descColor=a0c4d8&animation=fadeIn&stroke=1a6fa8&strokeWidth=1" alt="header"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:050c18,50:0b1e30,100:050c18&height=180&text=Alejandro&fontSize=72&fontColor=e8f4ff&fontAlignY=45&desc=✦%20Enfermería%20×%20Código%20×%20HealthTech%20✦&descSize=14&descColor=0fd3b8&descAlignY=68&stroke=0fd3b8&strokeWidth=1" alt="Alejandro — Enfermería × Código × HealthTech"/>
 
 </div>
 
